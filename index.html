@@ -3,275 +3,33 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>错题日清 · 用户口碑洞察报告：从试卷宝与作业帮的真实评论看错题产品的改进方向</title>
-<meta name="description" content="抓取 Apple App Store 中国区公开评论（试卷宝、作业帮各 500 条），按主题归因用户痛点，并映射到错题复盘 Web 工具「错题日清」的三条产品启发。">
-<meta property="og:type" content="article">
-<meta property="og:title" content="错题日清 · 用户口碑洞察报告">
-<meta property="og:description" content="试卷宝 vs 作业帮：1000 条公开评论的痛点归因，以及对一款错题复盘 Web 工具的三条产品启发。">
-<meta property="og:locale" content="zh_CN">
-<meta property="og:site_name" content="错题日清">
-<meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="错题日清 · 用户口碑洞察报告">
-<meta name="twitter:description" content="试卷宝 vs 作业帮：1000 条公开评论的痛点归因与产品启发。">
-<script src="https://cdn.tailwindcss.com"></script>
-<script src="https://cdn.jsdelivr.net/npm/chart.js@4"></script>
+<title>错题日清 · 报告</title>
+<meta name="description" content="错题日清的两份公开报告：赛道竞品横评，以及基于试卷宝和作业帮公开评论的用户口碑洞察。">
 <style>
-:root{--sjb:#2563eb;--sjb-soft:#dbeafe;--zyb:#ea580c;--zyb-soft:#ffedd5;--me:#3c8c5a;--me-soft:#e7f4ea;--ink:#1d2433;--muted:#5c6578;--line:#e3e8ef}
-body{color:var(--ink);background:#f7f9fb;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
-.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:1.25rem}
-.tag{display:inline-block;font-size:12px;padding:2px 10px;border-radius:999px;font-weight:600}
-.tag-sjb{background:var(--sjb-soft);color:var(--sjb)}
-.tag-zyb{background:var(--zyb-soft);color:var(--zyb)}
-.tag-me{background:var(--me-soft);color:var(--me)}
-.kicker{font-size:12px;letter-spacing:.12em;font-weight:700;color:var(--muted)}
-h2{font-size:1.6rem;font-weight:800;margin:.25rem 0 1rem}
-.quote{border-left:4px solid var(--c);background:#fff;border-radius:0 10px 10px 0;padding:.75rem 1rem;margin:.6rem 0}
-.quote p{white-space:pre-wrap;word-break:break-word}
-.qmeta{font-size:12px;color:var(--muted);margin-top:.35rem}
-.sum{font-size:13px;color:var(--muted);margin-top:.25rem}
-table.t{width:100%;border-collapse:collapse;font-size:14px}
-table.t th,table.t td{border-bottom:1px solid var(--line);padding:.55rem .6rem;text-align:left;vertical-align:top}
-table.t th{color:var(--muted);font-weight:600;font-size:13px}
-.note{font-size:12.5px;color:var(--muted)}
+  body{margin:0;background:#f3f7f2;color:#1d2433;font-family:"PingFang SC","Microsoft YaHei",sans-serif}
+  .wrap{max-width:760px;margin:0 auto;padding:72px 24px}
+  .eyebrow{font-size:12px;letter-spacing:.14em;color:#3c8c5a;font-weight:600}
+  h1{font-size:32px;margin:12px 0 8px}
+  p.lead{color:#5c6578;margin:0 0 28px}
+  a.card{display:block;background:#fff;border:1px solid #dce6da;border-radius:14px;padding:20px 22px;margin:14px 0;text-decoration:none;color:inherit}
+  a.card:hover{border-color:#3c8c5a}
+  a.card b{font-size:18px}
+  a.card span{display:block;color:#5c6578;font-size:14px;margin-top:4px}
 </style>
 </head>
 <body>
-<header class="px-6 pt-16 pb-14" style="background:linear-gradient(135deg,#f0f7f2,#eef3fb)">
- <div class="max-w-5xl mx-auto">
-  <p class="kicker">USER VOICE REPORT · 2026-11-28</p>
-  <h1 class="text-4xl md:text-5xl font-extrabold mt-3 leading-tight">错题日清 · 用户口碑洞察报告</h1>
-  <p class="text-lg mt-4" style="color:var(--muted)">从试卷宝与作业帮的 1000 条公开评论，看错题产品用户到底在抱怨什么，以及一款错题复盘 Web 工具该怎么避开同类问题。</p>
-  <div class="flex flex-wrap gap-2 mt-6">
-   <span class="tag tag-sjb">试卷宝 · 工具执行型</span>
-   <span class="tag tag-zyb">作业帮 · AI 讲解陪伴型</span>
-   <span class="tag tag-me">错题日清 · 本报告的落脚点</span>
-  </div>
-  <div class="card mt-8 grid md:grid-cols-3 gap-4">
-   <div><p class="kicker">一句话定位</p><p class="mt-1">面向税务师备考者的错题复盘 Web 工具：把做错的题归因、压成薄卡片，再排进每天的复习计划。</p></div>
-   <div><p class="kicker">核心能力</p><p class="mt-1 text-sm">五类错因归因并附判断依据；薄卡片（原文摘录、位置、变式题）；按时间档与状态调整的每日复习计划；周度错因报告。</p></div>
-   <div><p class="kicker">最担心的风险</p><p class="mt-1 text-sm">引用或判断出错而失去信任；强制录入造成劝退；数据只存本地时丢失。</p></div>
-  </div>
- </div>
-</header>
-<main class="max-w-5xl mx-auto px-6 py-12 space-y-16">
-<section id="why">
- <p class="kicker">01 · 选品说明</p>
- <h2>为什么选这两款产品</h2>
- <div class="card">
-  <p class="leading-8">错题类产品大致分在两端：一端是<b>工具执行型</b>，把"拍下来、整理好、打印出去"做到位；另一端是<b>AI 讲解陪伴型</b>，用答案、解析和 AI 追问陪用户把题做完。本报告各取一款代表：<b style="color:var(--sjb)">试卷宝</b>属于前者，主打拍试卷还原空白卷、建立错题本、导出打印，AI 只用于出相似题与解题；<b style="color:var(--zyb)">作业帮</b>属于后者，主打拍题搜题、解析与 AI 讲题。错题日清位于两者之间：它是确定性的结构化工具，AI 只出现在"判断错因"这一步，所以两端的问题都可能以不同形态出现在它身上。</p>
-  <p class="leading-8 mt-3">两款产品在 App Store 都有足够多可公开核验的评论（试卷宝约 16 万条评分，作业帮约 293 万条评分），便于做频次统计。需要提前说明的局限：这两款产品的主要用户是中小学生与家长，与税务师备考的成年人不同，所以本报告只把结论用于<b>机制层面</b>的启发（付费边界、判断可信度、数据录入与出口），不推断两类人群的偏好相同。</p>
- </div>
-</section>
-
-<section id="source">
- <p class="kicker">02 · 数据来源与样本说明</p>
- <h2>数据从哪来，样本有多大</h2>
- <div class="card overflow-x-auto">
-  <table class="t">
-   <thead><tr><th></th><th style="color:var(--sjb)">试卷宝</th><th style="color:var(--zyb)">作业帮</th></tr></thead>
-   <tbody>
-    <tr><td>渠道</td><td colspan="2">Apple App Store 中国大陆区公开评论（Apple 公开的 customer reviews RSS 接口）</td></tr>
-    <tr><td>样本量</td><td><b>500</b> 条（接口上限，按时间倒序）</td><td><b>500</b> 条（接口上限，按时间倒序）</td></tr>
-    <tr><td>评论时间窗口</td><td>2024-12-30 至 2026-11-25（约两年）</td><td>2026-10-26 至 2026-11-26（约一个月）</td></tr>
-    <tr><td>评分分布（1★/2★/3★/4★/5★）</td><td>104 / 12 / 13 / 25 / 346</td><td>110 / 28 / 28 / 35 / 299</td></tr>
-    <tr><td>样本平均星级</td><td>3.99</td><td>3.77</td></tr>
-    <tr><td>用于痛点统计的 ≤3★ 评论</td><td><b>129</b> 条</td><td><b>166</b> 条</td></tr>
-    <tr><td>商店总评分（2026-11-28 查询）</td><td>4.89 分，160,309 个评分</td><td>4.52 分，2,926,368 个评分</td></tr>
-   </tbody>
-  </table>
-  <p class="note mt-3">App Store 评分为全体评分；上表样本只是最近 500 条文字评论，两者口径不同。</p>
- </div>
- <div class="card mt-4">
-  <p class="font-bold mb-2">样本的局限（请按此读后面的数字）</p>
-  <ul class="list-disc pl-5 space-y-1.5 text-[15px] leading-7">
-   <li><b>只有一个渠道。</b>Google Play、Chrome 应用店、Trustpilot、G2、知乎、小红书本次均未能稳定抓取（访问受限或需要登录），这些渠道的评论<b>未检索到</b>，报告不使用它们。</li>
-   <li><b>两款产品的时间窗口不同。</b>试卷宝的 500 条覆盖约两年，作业帮的 500 条只覆盖约一个月。两者的频次不能直接比大小，只比较痛点的结构。</li>
-   <li><b>评论者不等于全体用户。</b>写评论的人偏向极端体验；4–5★ 评论多数很短，信息量低。</li>
-   <li><b>归因方法。</b>用关键词规则对每条 ≤3★ 评论做多标签编码，再人工抽查修正。一条评论可同时属于多个主题，所以各主题数量之和大于评论数。没有命中任何主题的评论（多为"垃圾""666"这类没有实质内容的短评）单独计为「未归入主题」：试卷宝 14 条，作业帮 37 条。</li>
-   <li><b>引用方式。</b>评论原文逐字引用并加引号，标注星级、日期和来源；我自己的概括一律标注「评论概括」。日期取自接口返回的评论时间（含年份）。Apple 不提供单条评论的永久链接，评论编号可在接口返回中检索。</li>
-  </ul>
- </div>
-</section>
-<section id="charts">
- <p class="kicker">03 · 痛点归因与频次</p>
- <h2>≤3★ 评论里，用户在抱怨什么</h2>
- <div class="card">
-  <p class="font-bold">评分分布：两款产品都是"两头高"</p>
-  <p class="note">两个样本都是 500 条，可以直接用柱状图比较条数。</p>
-  <div class="mt-3" style="height:260px"><canvas id="chRating"></canvas></div>
-  <p class="note mt-2">样本：试卷宝 n=500（2024-12-30 至 2026-11-25），作业帮 n=500（2026-10-26 至 2026-11-26）。1★ 占比分别为 20.8% 与 22.0%，是 ≤3★ 评论的主体。</p>
- </div>
- <div class="grid md:grid-cols-2 gap-5 mt-5">
-  <div class="card" style="border-top:4px solid var(--sjb)">
-   <p class="font-bold" style="color:var(--sjb)">试卷宝：痛点主题频次</p>
-   <div class="mt-3" style="height:340px"><canvas id="chSjb"></canvas></div>
-   <p class="note mt-2">样本：试卷宝 ≤3★ 评论 n=129，另有 14 条未归入主题。一条评论可属多个主题。</p>
-  </div>
-  <div class="card" style="border-top:4px solid var(--zyb)">
-   <p class="font-bold" style="color:var(--zyb)">作业帮：痛点主题频次</p>
-   <div class="mt-3" style="height:340px"><canvas id="chZyb"></canvas></div>
-   <p class="note mt-2">样本：作业帮 ≤3★ 评论 n=166，另有 37 条未归入主题。一条评论可属多个主题。</p>
-  </div>
- </div>
- <div class="card mt-5 overflow-x-auto">
-  <p class="font-bold mb-2">预设槽点核对：收费、广告、记错有没有出现</p>
-  <table class="t">
-   <thead><tr><th>槽点</th><th style="color:var(--sjb)">试卷宝（n=129）</th><th style="color:var(--zyb)">作业帮（n=166）</th></tr></thead>
-   <tbody>
-    <tr><td>收费争议</td><td>67 条（51.9%），是第一大主题</td><td>57 条（34.3%），是第一大主题</td></tr>
-    <tr><td>广告 / 骚扰推销</td><td>仅 1 条提到开拍时跳广告，<b>基本未出现</b></td><td>13 条（7.8%），多为骚扰电话、开屏推销</td></tr>
-    <tr><td>答案或判断出错（"记错"）</td><td>4 条（3.1%），集中在 AI 解题答案</td><td>37 条（22.3%），排第二</td></tr>
-   </tbody>
-  </table>
-  <p class="note mt-2">试卷宝里"答案错"的抱怨很少，推测是它的核心价值在整理而不在给标准解析（归因推断）；作业帮把答案和解析当作核心价值，出错就直接损伤信任。</p>
- </div>
-</section>
-<section id="quotes">
- <p class="kicker">04 · 真实评论摘录</p>
- <h2>用户原话：两款产品各一节</h2>
- <p class="note mb-4">带引号的是评论原文，逐字摘录（标题与正文分开标注）；标注「评论概括」的是我对同一主题多条评论的归纳。评论者昵称不收录。数字标注的是该主题在 ≤3★ 样本中的评论数。</p>
-
- <div class="card" style="border-top:4px solid var(--sjb);--c:var(--sjb)">
-  <p class="text-xl font-extrabold" style="color:var(--sjb)">试卷宝 · 工具执行型</p>
-  <p class="note">来源：Apple App Store 中国区试卷宝评论，样本 500 条（≤3★ 共 129 条）</p>
-  <div class="mt-5"><p><span class="tag tag-sjb">付费墙与扣费争议</span> <span class="note">提及该主题 67 条 / ≤3★ 共 129 条</span></p><p class="sum">评论概括：不满集中在“用了才发现要付费”和“付了费还要再付”，退款与续费是第二个焦点。</p><div class="quote"><p class="text-xs" style="color:var(--muted)">标题：“一般”</p><p class="text-[15px] leading-7">“导出文件或者错题都要开会员（错题没开也只能保存90天）”</p><p class="qmeta">★☆☆☆☆（1★） · 2026-10-11 · 来源：App Store 中国区评论接口 · 评论编号 14654080774</p></div><div class="quote"><p class="text-xs" style="color:var(--muted)">标题：“垃圾！VIP升级为SVIP，要付两次费”</p><p class="text-[15px] leading-7">“非常差，VIP用了半个月，想要升级成SVIP，不可以付差价，而是买了两个会员！我买了SVIP，还要VIP干什么呢？不是浪费吗？找了客服坚决不给退”</p><p class="qmeta">★☆☆☆☆（1★） · 2026-03-11 · 来源：App Store 中国区评论接口 · 评论编号 13836149857</p></div></div><div class="mt-5"><p><span class="tag tag-sjb">导出/打印/下载受限或出错</span> <span class="note">提及该主题 28 条 / ≤3★ 共 129 条</span></p><p class="sum">评论概括：导出结果出错（错序、漏题、重叠）和批量上限，是用户把错题变成纸质卷时最常遇到的问题。</p><div class="quote"><p class="text-xs" style="color:var(--muted)">标题：“导出后错题错序，漏题”</p><p class="text-[15px] leading-7">“导出了错题以后，这个错题就莫名错绪还漏了一道题，要不是我再看一遍都发现不了这个东西”</p><p class="qmeta">★☆☆☆☆（1★） · 2026-10-31 · 来源：App Store 中国区评论接口 · 评论编号 14732718321</p></div><div class="quote"><p class="text-xs" style="color:var(--muted)">标题：“技术缺陷”</p><p class="text-[15px] leading-7">“建议增加
-1，增加裁剪框整体移动的功能。部分软件兼容不了，导致有的文件剪裁功能最下边三个圆会贴手机边，选也选不中，建议选线整框移动功能。
-2，错题只能自动勾选前100题，后面全要手动，几百道要手动一题题选，建议改进，增加批量选择。
-和客服反馈，客服回复及时但解决不了任何问题。”</p><p class="qmeta">★★☆☆☆（2★） · 2025-05-24 · 来源：App Store 中国区评论接口 · 评论编号 12692386741</p></div></div><div class="mt-5"><p><span class="tag tag-sjb">举一反三/相似题/知识点不准</span> <span class="note">提及该主题 10 条 / ≤3★ 共 129 条</span></p><p class="sum">评论概括：用户期待“举一反三”，却遇到题库有限、类型不对，知识点还不能手动改。</p><div class="quote"><p class="text-xs" style="color:var(--muted)">标题：“举一反三关联出来的题目驴唇不对马嘴”</p><p class="text-[15px] leading-7">“产品经理是个外行，系统识别到了不准确的知识点，没办法手动修改。你们做产品都不做测试的吗？”</p><p class="qmeta">★☆☆☆☆（1★） · 2026-04-16 · 来源：App Store 中国区评论接口 · 评论编号 13963688291</p></div><div class="quote"><p class="text-xs" style="color:var(--muted)">标题：“出相似题效果极差”</p><p class="text-[15px] leading-7">“本来是VIP，导出几次试卷就不能导了，为了使用出相似题的功能又加钱升级的svip，结果出题总是显示无，可见题库有限啊，总之体验很差，希望能够改进。我觉得把近二十年高考真题收集起来也不是什么难事，所以一颗星都不想给！”</p><p class="qmeta">★☆☆☆☆（1★） · 2025-11-18 · 来源：App Store 中国区评论接口 · 评论编号 13412410261</p></div></div><div class="mt-5"><p><span class="tag tag-sjb">更新后体验退化</span> <span class="note">提及该主题 9 条 / ≤3★ 共 129 条</span></p><p class="sum">评论概括：更新之后，导出与识图等原有功能出现退化。</p><div class="quote"><p class="text-xs" style="color:var(--muted)">标题：“越改越差”</p><p class="text-[15px] leading-7">“最近更新导出pdf错误百出，题目重叠在一起，检测到填空题能不能也留解题的地方，还不如老版本”</p><p class="qmeta">★☆☆☆☆（1★） · 2026-11-14 · 来源：App Store 中国区评论接口 · 评论编号 14788822829</p></div></div><div class="mt-5"><p><span class="tag tag-sjb">错题管理与检索能力弱</span> <span class="note">提及该主题 10 条 / ≤3★ 共 129 条</span></p><p class="sum">评论概括：错题变多后缺少搜索，录入时要反复改名、重新归类。</p><div class="quote"><p class="text-xs" style="color:var(--muted)">标题：“缺少搜索功能”</p><p class="text-[15px] leading-7">“管理少数题目，短期使用还行。但是错题多了之后使用起来有诸多不便，比如难以查找题目，只能一条条翻，缺少搜索功能。”</p><p class="qmeta">★★☆☆☆（2★） · 2026-10-23 · 来源：App Store 中国区评论接口 · 评论编号 14703626682</p></div><div class="quote"><p class="text-xs" style="color:var(--muted)">标题：“文件整理烦琐”</p><p class="text-[15px] leading-7">“每次录题，都要修改名称，重新归类，而且系统设定一大堆文件夹也不能删除，你们自己录一道题看看，许多步骤，几个地方都能录，归类一点不方便”</p><p class="qmeta">★☆☆☆☆（1★） · 2025-09-17 · 来源：App Store 中国区评论接口 · 评论编号 13148812207</p></div></div><div class="mt-5"><p><span class="tag tag-sjb">正面评论（5★）</span> <span class="note">作为对照</span></p><p class="sum">评论概括：好评集中在“整理方便、打印清晰”；其中一条 5★ 评论同时提到“不充会员会很难用”。</p><div class="quote"><p class="text-xs" style="color:var(--muted)">标题：“很好用”</p><p class="text-[15px] leading-7">“整理试卷非常方便，可以灵活单次连续整理，打印也很方便。非常推荐！”</p><p class="qmeta">★★★★★（5★） · 2026-11-25 · 来源：App Store 中国区评论接口 · 评论编号 14835249297</p></div><div class="quote"><p class="text-xs" style="color:var(--muted)">标题：“试卷宝错题整理很方便，打印也很便捷！还可以标记错题来源，错题原因，自定义标签！”</p><p class="text-[15px] leading-7">“试卷宝错题整理很方便，打印也很便捷！还可以标记错题来源，错题原因，自定义标签！”</p><p class="qmeta">★★★★★（5★） · 2026-09-04 · 来源：App Store 中国区评论接口 · 评论编号 14512022658</p></div><div class="quote"><p class="text-xs" style="color:var(--muted)">标题：“还挺好”</p><p class="text-[15px] leading-7">“其实还行吧，就是呢，只要你充了会员就会很好用，但是如果你不充会员的话就会很难用还有就错题本太乱了，然后不过没有广告”</p><p class="qmeta">★★★★★（5★） · 2026-10-24 · 来源：App Store 中国区评论接口 · 评论编号 14704771981</p></div></div>
- </div>
-
- <div class="card mt-6" style="border-top:4px solid var(--zyb);--c:var(--zyb)">
-  <p class="text-xl font-extrabold" style="color:var(--zyb)">作业帮 · AI 讲解陪伴型</p>
-  <p class="note">来源：Apple App Store 中国区作业帮评论，样本 500 条（≤3★ 共 166 条）</p>
-  <div class="mt-5"><p><span class="tag tag-zyb">解析/功能被VIP锁定与收费争议</span> <span class="note">提及该主题 57 条 / ≤3★ 共 166 条</span></p><p class="sum">评论概括：用户集中抱怨文字解析、视频讲解、AI 追问需要 VIP，并多次提到“以前不需要”。</p><div class="quote"><p class="text-xs" style="color:var(--muted)">标题：“作业帮不要再圈钱了好吗”</p><p class="text-[15px] leading-7">“原来的解析都是不需要会员直接就可以看的 视频讲解需要会员就算了 现在连个最基本的文字解析都要会员 还只有一次试看机会 问一下里面的ai都有只有一次提问机会 怎么这么想圈钱？”</p><p class="qmeta">★★☆☆☆（2★） · 2026-11-11 · 来源：App Store 中国区评论接口 · 评论编号 14777421954</p></div><div class="quote"><p class="text-xs" style="color:var(--muted)">标题：“不是会员连解析都看不了”</p><p class="text-[15px] leading-7">“我想知道你们的软件可以怎么用，搜题之后不充钱连基本的解析都看不了，都没有要看视频需要讲课的程度，每个人都有钱去充吗？？？怎么能是这样没有格局的软件”</p><p class="qmeta">★☆☆☆☆（1★） · 2026-11-14 · 来源：App Store 中国区评论接口 · 评论编号 14791624295</p></div></div><div class="mt-5"><p><span class="tag tag-zyb">只给答案、缺解题过程</span> <span class="note">提及该主题 20 条 / ≤3★ 共 166 条</span></p><p class="sum">评论概括：选择题只显示一个选项，想看过程就要开通会员。</p><div class="quote"><p class="text-xs" style="color:var(--muted)">标题：“越来越多的答案无过程”</p><p class="text-[15px] leading-7">“AI来了是让你变懒了吗？每一次拍选择题，答案就给一个选项，无过程，如果真的是辅导工具的话，你认为只给一个答案有用吗？能辅导些什么东西？辅导我ABC D怎么写吗？能不能端正一下作风？是逼着我们充VIP去看AI解题吗？”</p><p class="qmeta">★☆☆☆☆（1★） · 2026-11-04 · 来源：App Store 中国区评论接口 · 评论编号 14750221014</p></div><div class="quote"><p class="text-xs" style="color:var(--muted)">标题：“恶心”</p><p class="text-[15px] leading-7">“现在好多题目根本就没有解析只有答案。要解析还得开通vip来要AI解答，恶心死了”</p><p class="qmeta">★☆☆☆☆（1★） · 2026-11-15 · 来源：App Store 中国区评论接口 · 评论编号 14793962375</p></div></div><div class="mt-5"><p><span class="tag tag-zyb">答案/批改/解析出错</span> <span class="note">提及该主题 37 条 / ≤3★ 共 166 条</span></p><p class="sum">评论概括：理科题答案、批改结果和 AI 解析出错，用户缺少核验手段。</p><div class="quote"><p class="text-xs" style="color:var(--muted)">标题：“很多错误解析”</p><p class="text-[15px] leading-7">“真的很多理科题答案全是错的啊，那个老师的视频讲解在那念答案呢，图形画成这样明显不对啊，答案对的情况下也是直接得出结论不讲原因，体验真的很差”</p><p class="qmeta">★☆☆☆☆（1★） · 2026-11-25 · 来源：App Store 中国区评论接口 · 评论编号 14833052340</p></div><div class="quote"><p class="text-xs" style="color:var(--muted)">标题：“致作业帮官方：”</p><p class="text-[15px] leading-7">“现在有很多题需要要交钱才能看解析，而且他的题目识别很不准确，有时候他批的是完全错误的，扫了好多遍都扫不出来，还不如AI批的准确，而且他有时候说解析见上，却没有解析，很多就连选择题他都批不出来，解析里还会给错误答案，希望官方改正这个缺点🙏🏻🙏🏻🙏🏻。”</p><p class="qmeta">★☆☆☆☆（1★） · 2026-11-21 · 来源：App Store 中国区评论接口 · 评论编号 14819672163</p></div><div class="quote"><p class="text-xs" style="color:var(--muted)">标题：“希望官方认真阅读”</p><p class="text-[15px] leading-7">“作业帮刚开始用起来对我的感觉是挺好的但是后面所有的答案基本上全是靠AI解答那个AI完全是在一通乱编所有的答案都不按照现实或者真正答案来编辑，我每年买这个会员不是为了只看你这个AI答案我要是位置的AI答案，我还不如去隔壁千问或者豆包思路还更快，更简洁希望官方看到后改正。”</p><p class="qmeta">★★☆☆☆（2★） · 2026-11-19 · 来源：App Store 中国区评论接口 · 评论编号 14811083008</p></div></div><div class="mt-5"><p><span class="tag tag-zyb">AI 体验与通用 AI 对比</span> <span class="note">提及该主题 36 条 / ≤3★ 共 166 条</span></p><p class="sum">评论概括：不少用户认为这款产品的 AI 不如通用 AI，却还要收费。</p><div class="quote"><p class="text-xs" style="color:var(--muted)">标题：“改题不如AI一根”</p><p class="text-[15px] leading-7">“我就想问了，我用AI都能识别题全对到了你这里咋就全错了，那我一对答案过程发现和我的一样你扯不扯，不会改赶紧倒闭，快点把作业帮卖给AI吧，搜数学给我弹英语，拍清晰了一搜还是英语，咋了你作业帮不是中国软件了，还是那句话，有AI了还比你好用还不收费，真心劝作业帮卖给AI厂家吧”</p><p class="qmeta">★☆☆☆☆（1★） · 2026-11-21 · 来源：App Store 中国区评论接口 · 评论编号 14818960172</p></div><div class="quote"><p class="text-xs" style="color:var(--muted)">标题：“ai没用”</p><p class="text-[15px] leading-7">“招笑ai做题，好好的题库不用非要用ai，那我为什么不直接查ai而来问你呢”</p><p class="qmeta">★☆☆☆☆（1★） · 2026-11-13 · 来源：App Store 中国区评论接口 · 评论编号 14787847147</p></div><div class="quote"><p class="text-xs" style="color:var(--muted)">标题：“建议改进”</p><p class="text-[15px] leading-7">“AI 追问都要 vip 的话那还不如直接用 AI 提问 这样下去谁还用作业帮”</p><p class="qmeta">★★★☆☆（3★） · 2026-11-09 · 来源：App Store 中国区评论接口 · 评论编号 14772004564</p></div></div><div class="mt-5"><p><span class="tag tag-zyb">拍搜识别不准/搜不到原题</span> <span class="note">提及该主题 34 条 / ≤3★ 共 166 条</span></p><p class="sum">评论概括：接入 AI 之后，拍不全的题不如以前容易搜到。</p><div class="quote"><p class="text-xs" style="color:var(--muted)">标题：“功能可以完善一下，不要太死板”</p><p class="text-[15px] leading-7">“现在这个搜题好死板，以前就算拍不全也能搜出来，怎么现在接入ai之后反倒没有之前智能，这个题目的一半在另一页，这我一页咋拍全”</p><p class="qmeta">★★★☆☆（3★） · 2026-11-20 · 来源：App Store 中国区评论接口 · 评论编号 14811921954</p></div></div><div class="mt-5"><p><span class="tag tag-zyb">广告/骚扰电话/强推</span> <span class="note">提及该主题 13 条 / ≤3★ 共 166 条</span></p><p class="sum">评论概括：骚扰电话与推销是这类抱怨的主体。</p><div class="quote"><p class="text-xs" style="color:var(--muted)">标题：“失望透顶”</p><p class="text-[15px] leading-7">“只要注册就会一直有骚扰电话，称是作业帮的网课。现在为了逼迫学生充钱看课或者使用所谓vip专用ai解析，直接让大部分题目只有答案而没有解析过程。我不知道这样有什么意义，只是为了给那些抄作业的人服务吗”</p><p class="qmeta">★☆☆☆☆（1★） · 2026-11-06 · 来源：App Store 中国区评论接口 · 评论编号 14758190121</p></div><div class="quote"><p class="text-xs" style="color:var(--muted)">标题：“爱打电话骚扰的作业帮”</p><p class="text-[15px] leading-7">“怀疑作业帮是不是骚扰集团，我都把作业帮删了几年了还能打电话过来推销课程，之前初中那段时间更是说
-肆无忌惮，连续几天打了四个电话，刚刚在我好不容易睡着的时侯直接电话轰炸，真的很让人生气，自己没事干没吗，专门下回来给差评，差劲👎🏻”</p><p class="qmeta">★☆☆☆☆（1★） · 2026-10-26 · 来源：App Store 中国区评论接口 · 评论编号 14715988393</p></div></div><div class="mt-5"><p><span class="tag tag-zyb">作文/PK/宠物等社区功能争议</span> <span class="note">提及该主题 17 条 / ≤3★ 共 166 条</span></p><p class="sum">评论概括：作文与 PK 社区的审核、封号规则引发争议。</p><div class="quote"><p class="text-xs" style="color:var(--muted)">标题：“审核乱审 上次还给我号搞没了”</p><p class="text-[15px] leading-7">“一堆人开挂打pk 也不去封 反而把没开挂的人号封了 审核全眼🦐 发啥都不给过 反而把认真写作文的人的文退稿  2星期努力全白费 真人才啊你们是这个👍🏿”</p><p class="qmeta">★☆☆☆☆（1★） · 2026-11-20 · 来源：App Store 中国区评论接口 · 评论编号 14812651075</p></div></div><div class="mt-5"><p><span class="tag tag-zyb">正面评论（5★）</span> <span class="note">作为对照</span></p><p class="sum">评论概括：好评称赞解析清晰；其中一条 5★ 评论提到“如果不要钱就好了”。</p><div class="quote"><p class="text-xs" style="color:var(--muted)">标题：“作业帮真的很好”</p><p class="text-[15px] leading-7">“他把每一题的解析都叫他非常清楚，十分透彻，让人不用在那些杂乱了，文字中找很简洁明了，而且十分有用”</p><p class="qmeta">★★★★★（5★） · 2026-11-24 · 来源：App Store 中国区评论接口 · 评论编号 14828595707</p></div><div class="quote"><p class="text-xs" style="color:var(--muted)">标题：“好喜欢”</p><p class="text-[15px] leading-7">“非常好用，不过如果不要钱的话，就好了，我没钱，如果能看解析就好了，我我就可以明白了”</p><p class="qmeta">★★★★★（5★） · 2026-11-23 · 来源：App Store 中国区评论接口 · 评论编号 14824611222</p></div></div>
- </div>
-</section>
-<section id="attr">
- <p class="kicker">05 · AI 归因</p>
- <h2>核心痛点分类与根因</h2>
- <p class="note mb-4">下表的频次来自关键词编码加人工抽查；「根因」是我基于评论内容做的归因推断，不是产品方的说法。</p>
-
- <div class="card overflow-x-auto" style="border-top:4px solid var(--sjb)">
-  <p class="text-xl font-extrabold" style="color:var(--sjb)">试卷宝的五类核心痛点</p>
-  <table class="t mt-2">
-   <thead><tr><th>痛点</th><th>频次（n=129）</th><th>评论概括</th><th>根因推断</th></tr></thead>
-   <tbody>
-    <tr><td><span class="tag tag-sjb">付费墙与扣费</span></td><td>67</td><td>导出、保存期限、AI 出相似题都要会员；VIP 升 SVIP 需要付两次；自动续费后难退款。</td><td>付费点设在用户已经录入大量错题之后，价值与付费点错位，用户感到数据被"扣住"。</td></tr>
-    <tr><td><span class="tag tag-sjb">拍摄识别与排版</span></td><td>30</td><td>自动框选只截半页、转 Word 乱码、跨页题无法合并成一题。</td><td>输入端质量决定后续所有环节，且这类错误不会报错，用户事后才发现。</td></tr>
-    <tr><td><span class="tag tag-sjb">导出与打印</span></td><td>28</td><td>导出后题目重叠、错序、漏题；自动勾选只到前 100 题。</td><td>导出是用户验收价值的出口，出错发生在拿到纸质件之后，返工成本最高。</td></tr>
-    <tr><td><span class="tag tag-sjb">相似题与知识点</span></td><td>10</td><td>举一反三的题目不是同一类型；系统识别的知识点不准，且无法手动修改。</td><td>自动判断没有人工校正通道，错一次就一直错。</td></tr>
-    <tr><td><span class="tag tag-sjb">更新后退化</span></td><td>9</td><td>"越改越差""不如老版本"，涉及导出、答题区域、识图。</td><td>推测改版缺少对关键链路的回归验证。</td></tr>
-   </tbody>
-  </table>
- </div>
-
- <div class="card overflow-x-auto mt-6" style="border-top:4px solid var(--zyb)">
-  <p class="text-xl font-extrabold" style="color:var(--zyb)">作业帮的五类核心痛点</p>
-  <table class="t mt-2">
-   <thead><tr><th>痛点</th><th>频次（n=166）</th><th>评论概括</th><th>根因推断</th></tr></thead>
-   <tbody>
-    <tr><td><span class="tag tag-zyb">解析被 VIP 锁定</span></td><td>57</td><td>文字解析、视频讲解、AI 追问都要会员；多条评论强调"以前解析不要钱"。</td><td>把原本免费的核心价值挪到付费墙后，用户感知为"退化加圈钱"。</td></tr>
-    <tr><td><span class="tag tag-zyb">答案、批改、解析出错</span></td><td>37</td><td>理科题答案错、作业批改判错、AI 解析"乱编"。</td><td>AI 生成替代了经过审核的题库，错误率上升，用户又没有核验手段。</td></tr>
-    <tr><td><span class="tag tag-zyb">与通用 AI 对比</span></td><td>36</td><td>用户直接拿豆包、DeepSeek、元宝、千问对比，认为"还不如直接用 AI"。</td><td>独有的题库优势被 AI 替换后，产品与免费的通用 AI 没有拉开差距，却还要收费。</td></tr>
-    <tr><td><span class="tag tag-zyb">拍搜识别与原题</span></td><td>34</td><td>搜出的是别的科目、别的题，原题找不到。</td><td>入口环节的错误让后面的解析全部失效。</td></tr>
-    <tr><td><span class="tag tag-zyb">只给答案、无过程</span></td><td>20</td><td>选择题只给一个选项，想看过程要开会员。</td><td>解析被锁后，免费层只剩"抄答案"的价值，与"辅导工具"的定位冲突。</td></tr>
-   </tbody>
-  </table>
- </div>
-
- <div class="card mt-6" style="background:var(--me-soft);border-color:#cfe4d5">
-  <p class="font-bold" style="color:var(--me)">两款产品的共同模式</p>
-  <ul class="list-disc pl-5 mt-2 space-y-1 leading-7">
-   <li>付费点与价值交付点错位：用户已经投入的数据、已经看到的价值，被放到了付费墙后面。</li>
-   <li>自动判断出错之后，用户没有校正的办法，也看不到判断的依据。</li>
-   <li>改版和新增 AI 功能时，破坏了原本可靠的路径。</li>
-  </ul>
- </div>
-</section>
-<section id="insights">
- <p class="kicker">06 · 对错题日清的启发</p>
- <h2>三条可执行的产品启发</h2>
- <p class="note mb-4">每条按同一结构展开：竞品暴露了什么；错题日清的同构风险或差异化机会；具体怎么做。以下是基于评论得出的改进建议，不代表这些功能已经上线。</p>
-
- <div class="card" style="border-top:4px solid var(--me)">
-  <span class="tag tag-me">启发 1</span>
-  <p class="text-xl font-extrabold mt-2">每个判断都要能看到依据，也要能被纠正</p>
-  <div class="grid md:grid-cols-3 gap-4 mt-3 text-[15px] leading-7">
-   <div><p class="kicker">竞品暴露了什么</p><p>试卷宝用户抱怨"系统识别到了不准确的知识点，没办法手动修改"；作业帮 22.3% 的 ≤3★ 评论提到答案或批改出错，且用户无从核验，转而拿通用 AI 对照。</p></div>
-   <div><p class="kicker">同构风险与机会</p><p>错题日清的五类错因归因同样是判断，也会错。机会在于：竞品的判断都没有依据，而错题日清每个归因都附判断依据和原文摘录，用户可以自己核对。</p></div>
-   <div><p class="kicker">怎么做</p><p>在每条归因旁放"这个判断不对"入口，保留原判与修正并统计误判率；摘录找不到出处时显示"资料未覆盖"，不凑一个答案。</p></div>
-  </div>
- </div>
-
- <div class="card mt-5" style="border-top:4px solid var(--me)">
-  <span class="tag tag-me">启发 2</span>
-  <p class="text-xl font-extrabold mt-2">不要把用户已经投入的数据锁在付费墙后面</p>
-  <div class="grid md:grid-cols-3 gap-4 mt-3 text-[15px] leading-7">
-   <div><p class="kicker">竞品暴露了什么</p><p>收费争议是两款产品的第一大主题：试卷宝 67 条（51.9%）、作业帮 57 条（34.3%）。试卷宝的导出次数、保存期限，作业帮的文字解析与 AI 追问，都在用户使用之后才遇到付费墙。</p></div>
-   <div><p class="kicker">同构风险与机会</p><p>错题日清目前是人人可登录使用的 Web 工具。如果以后引入付费或存储上限，用户已经录入的错题会变成"人质"，重复同样的口碑问题；反过来，"数据可带走"本身可以成为承诺。</p></div>
-   <div><p class="kicker">怎么做</p><p>提供不限次数、不限题量的完整导出（含可打印版）；若要收费，只对增量能力收费，归因、卡片、计划、周报这条复习闭环保持免费；在录入页写明数据存放在哪里。</p></div>
-  </div>
- </div>
-
- <div class="card mt-5" style="border-top:4px solid var(--me)">
-  <span class="tag tag-me">启发 3</span>
-  <p class="text-xl font-extrabold mt-2">"薄"不能变成"只给结论"，改版要有质量闸门</p>
-  <div class="grid md:grid-cols-3 gap-4 mt-3 text-[15px] leading-7">
-   <div><p class="kicker">竞品暴露了什么</p><p>作业帮有 20 条评论批评"只给答案、无过程"；试卷宝的导出出现错序、漏题，用户拿到纸质件后才发现，另有 9 条评论称更新之后更差。</p></div>
-   <div><p class="kicker">同构风险与机会</p><p>错题日清的薄卡片只放精简摘录和变式题，如果不能回到出处，会被读成"只给答案"。差异在于每张卡片都带原文位置，用户随时能展开核对，这是竞品"无过程"所没有的。</p></div>
-   <div><p class="kicker">怎么做</p><p>卡片保留"展开到原文位置"入口，变式题答案默认折叠但始终可看；每次改版前用固定样例集回归"录入、归因、计划、周报"，数据异常时在界面提示，不静默输出。</p></div>
-  </div>
- </div>
-</section>
-</main>
-<footer class="px-6 py-10 border-t" style="background:#fff;border-color:var(--line)">
- <div class="max-w-5xl mx-auto text-sm leading-7" style="color:var(--muted)">
-  <p class="font-bold" style="color:var(--ink)">数据来源</p>
-  <ul class="list-disc pl-5 mt-1">
-   <li>试卷宝：<a class="underline" href="https://apps.apple.com/cn/app/id1497704413" target="_blank" rel="noopener">App Store 页面</a>；评论接口：<a class="underline" href="https://itunes.apple.com/cn/rss/customerreviews/page=1/id=1497704413/sortby=mostrecent/json" target="_blank" rel="noopener">customer reviews RSS（第 1–10 页）</a>；评分汇总：<a class="underline" href="https://itunes.apple.com/lookup?id=1497704413&amp;country=cn" target="_blank" rel="noopener">iTunes Lookup</a></li>
-   <li>作业帮：<a class="underline" href="https://apps.apple.com/cn/app/id803781859" target="_blank" rel="noopener">App Store 页面</a>；评论接口：<a class="underline" href="https://itunes.apple.com/cn/rss/customerreviews/page=1/id=803781859/sortby=mostrecent/json" target="_blank" rel="noopener">customer reviews RSS（第 1–10 页）</a>；评分汇总：<a class="underline" href="https://itunes.apple.com/lookup?id=803781859&amp;country=cn" target="_blank" rel="noopener">iTunes Lookup</a></li>
-  </ul>
-  <p class="mt-3">评论接口只返回最近的评论，随时间滚动更新，本报告使用的是 2026-11-28 抓取的快照，之后再抓取的结果会不同。报告中的评论均为用户个人观点，未经核实，不代表本报告作者或被评产品方的立场。</p>
-  <p class="mt-3">错题日清 · 用户口碑洞察报告 · 数据抓取日期 2026-11-28</p>
- </div>
-</footer>
-
-<script>
-const DATA = {"sjb": {"themes": [{"label": "付费墙与扣费争议", "n": 67}, {"label": "拍摄识别与排版不准", "n": 30}, {"label": "导出/打印/下载受限或出错", "n": 28}, {"label": "举一反三/相似题/知识点不准", "n": 10}, {"label": "错题管理与检索能力弱", "n": 10}, {"label": "客服与投诉", "n": 10}, {"label": "更新后体验退化", "n": 9}, {"label": "闪退/加载/登录等稳定性", "n": 8}, {"label": "AI 解题/答案出错", "n": 4}, {"label": "广告", "n": 1}], "ratings": [104, 12, 13, 25, 346]}, "zyb": {"themes": [{"label": "解析/功能被VIP锁定与收费争议", "n": 57}, {"label": "答案/批改/解析出错", "n": 37}, {"label": "AI 体验与通用 AI 对比", "n": 36}, {"label": "拍搜识别不准/搜不到原题", "n": 34}, {"label": "只给答案、缺解题过程", "n": 20}, {"label": "作文/PK/宠物等社区功能争议", "n": 17}, {"label": "改版后不如以前", "n": 14}, {"label": "广告/骚扰电话/强推", "n": 13}, {"label": "卡顿/下载慢/崩溃", "n": 6}], "ratings": [110, 28, 28, 35, 299]}};
-const C = {sjb:'#2563eb', zyb:'#ea580c'};
-const valueLabels = {
-  id:'valueLabels',
-  afterDatasetsDraw(chart){
-    const {ctx} = chart; ctx.save(); ctx.fillStyle='#1d2433'; ctx.font='12px sans-serif'; ctx.textBaseline='middle';
-    chart.getDatasetMeta(0).data.forEach((bar,i)=>{
-      const v = chart.data.datasets[0].data[i];
-      ctx.fillText(String(v), bar.x+6, bar.y);
-    });
-    ctx.restore();
-  }
-};
-function themeChart(id, key){
-  const t = DATA[key].themes;
-  new Chart(document.getElementById(id), {
-    type:'bar',
-    data:{labels:t.map(x=>x.label), datasets:[{label:'提及该主题的评论数', data:t.map(x=>x.n), backgroundColor:C[key], borderRadius:4}]},
-    options:{indexAxis:'y', maintainAspectRatio:false, plugins:{legend:{display:false}},
-      layout:{padding:{right:28}},
-      scales:{x:{beginAtZero:true, grid:{color:'#eef1f5'}}, y:{grid:{display:false}, ticks:{font:{size:12}}}}},
-    plugins:[valueLabels]
-  });
-}
-themeChart('chSjb','sjb');
-themeChart('chZyb','zyb');
-new Chart(document.getElementById('chRating'), {
-  type:'bar',
-  data:{labels:['1★','2★','3★','4★','5★'], datasets:[
-    {label:'试卷宝（n=500）', data:DATA.sjb.ratings, backgroundColor:C.sjb, borderRadius:4},
-    {label:'作业帮（n=500）', data:DATA.zyb.ratings, backgroundColor:C.zyb, borderRadius:4}]},
-  options:{maintainAspectRatio:false, plugins:{legend:{position:'top'}},
-    scales:{y:{beginAtZero:true, title:{display:true, text:'评论条数'}, grid:{color:'#eef1f5'}}, x:{grid:{display:false}}}}
-});
-</script>
+<div class="wrap">
+  <div class="eyebrow">CUOTI RIQING</div>
+  <h1>错题日清 · 报告</h1>
+  <p class="lead">面向 CPA、税务师、初级会计、中级会计、法考等职业资格考试的错题复盘 Web 工具。这里是两份可以独立访问的报告。</p>
+  <a class="card" href="landscape/">
+    <b>赛道竞品横评</b>
+    <span>5 个主流产品的功能矩阵、能力评分与诊断雷达，以及错题日清的定位和边界。</span>
+  </a>
+  <a class="card" href="voc/">
+    <b>用户口碑洞察</b>
+    <span>试卷宝与作业帮各 500 条 App Store 公开评论的痛点归因，以及落到错题日清的三条判断。</span>
+  </a>
+</div>
 </body>
 </html>
