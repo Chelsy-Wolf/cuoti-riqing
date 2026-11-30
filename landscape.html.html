@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>错题日清 · 赛道竞品横评：职业资格与升学考试的错题复盘</title>
+<meta name="description" content="面向 CPA、税务师、初级会计、中级会计、法考等职业资格考试的错题复盘 Web 工具「错题日清」的赛道横评，后续计划扩展到考公、考研和初高中。含 5 个产品的功能矩阵，以及试卷宝与作业帮各 500 条公开评论的痛点归因。">
+<style>
+  :root {
+    --bg: #f3f7f2;
+    --ink: #1d2433;
+    --muted: #5c6578;
+    --line: #dce6da;
+    --card: #ffffff;
+    --brand: #3c8c5a;
+    --brand-soft: #e7f4ea;
+    --good: #2f7d4a;
+    --good-soft: #e7f4ec;
+    --warn: #b07d14;
+    --warn-soft: #fbf3df;
+    --bad: #b3403a;
+    --bad-soft: #fbeceb;
+    --na: #8a90a0;
+    --na-soft: #f1f2f5;
+    --shadow: 0 1px 2px rgba(29,36,51,.04), 0 8px 24px rgba(29,36,51,.05);
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+    font-size: 15px;
+    line-height: 1.7;
+  }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px 80px; }
+
+  header.hero {
+    background: linear-gradient(165deg, #eef6ee 0%, #d9eedd 60%, #c6e6cc 100%);
+    color: #1d3324;
+    padding: 56px 0 48px;
+  }
+  header.hero .wrap { padding-bottom: 0; }
+  .eyebrow {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-size: 12px; letter-spacing: .14em; text-transform: uppercase;
+    color: #3c8c5a; font-weight: 600;
+  }
+  .eyebrow .dot { width: 7px; height: 7px; border-radius: 50%; background: #3c8c5a; }
+  h1 { font-size: 34px; line-height: 1.25; margin: 14px 0 8px; font-weight: 700; letter-spacing: -.01em; }
+  .subtitle { color: #3e5a45; font-size: 16px; max-width: 780px; margin: 0 0 26px; }
+  .meta { display: flex; flex-wrap: wrap; gap: 10px; }
+  .chip {
+    background: rgba(255,255,255,.55); border: 1px solid rgba(60,140,90,.28);
+    border-radius: 999px; padding: 4px 12px; font-size: 12.5px; color: #2c5a3c;
+  }
+  nav.toc {
+    position: sticky; top: 0; z-index: 20;
+    background: rgba(243,247,242,.92); backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--line);
+  }
+  nav.toc .wrap { display: flex; gap: 4px; overflow-x: auto; padding-top: 10px; padding-bottom: 10px; }
+  nav.toc a {
+    flex: none; text-decoration: none; color: var(--muted);
+    font-size: 13px; padding: 6px 12px; border-radius: 8px; white-space: nowrap;
+  }
+  nav.toc a:hover { background: var(--brand-soft); color: var(--brand); }
+
+  section { margin-top: 44px; }
+  h2 { font-size: 22px; margin: 0 0 6px; letter-spacing: -.01em; }
+  h2 .num { color: var(--brand); font-variant-numeric: tabular-nums; margin-right: 8px; font-size: 15px; }
+  .lead { color: var(--muted); margin: 0 0 20px; max-width: 820px; }
+  h3 { font-size: 16px; margin: 26px 0 10px; }
+
+  .card {
+    background: var(--card); border: 1px solid var(--line); border-radius: 14px;
+    box-shadow: var(--shadow); padding: 22px 24px;
+  }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  .grid-2 { display: grid; grid-template-columns: 1.15fr .85fr; gap: 14px; }
+  .kpi { padding: 18px 20px; }
+  .kpi .k { font-size: 12.5px; color: var(--muted); margin-bottom: 6px; }
+  .kpi .v { font-size: 24px; font-weight: 700; letter-spacing: -.02em; line-height: 1.25; }
+  .kpi .s { font-size: 12.5px; color: var(--muted); margin-top: 6px; }
+  .kpi .s a { color: var(--brand); }
+
+  .callout {
+    border-left: 3px solid var(--brand); background: var(--brand-soft);
+    border-radius: 0 12px 12px 0; padding: 14px 18px; margin: 16px 0;
+  }
+  .callout strong { color: var(--brand); }
+  .callout p { margin: 4px 0 0; }
+
+  table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+  th, td { text-align: left; padding: 9px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { font-size: 12px; color: var(--muted); font-weight: 600; background: #f4f9f4; white-space: nowrap; }
+  tbody tr:last-child td { border-bottom: none; }
+  td.mine { background: #eef7f0; font-weight: 600; }
+  .table-scroll { overflow-x: auto; border: 1px solid var(--line); border-radius: 14px; background: var(--card); box-shadow: var(--shadow); }
+  td a, .src a { color: var(--brand); text-decoration: none; }
+  .src a:hover { text-decoration: underline; }
+
+  .tag { display: inline-block; border-radius: 6px; padding: 1px 8px; font-size: 12px; font-weight: 600; line-height: 1.7; white-space: nowrap; }
+  .tag.yes { background: var(--good-soft); color: var(--good); }
+  .tag.part { background: var(--warn-soft); color: var(--warn); }
+  .tag.no { background: var(--bad-soft); color: var(--bad); }
+  .tag.na { background: var(--na-soft); color: var(--na); }
+  .legend { display: flex; gap: 14px; flex-wrap: wrap; font-size: 12.5px; color: var(--muted); margin: 10px 2px 0; }
+  .legend span { display: inline-flex; align-items: center; gap: 6px; }
+
+  .bars { display: flex; flex-direction: column; gap: 13px; }
+  .bar-row { display: grid; grid-template-columns: 150px 1fr 46px; align-items: center; gap: 12px; }
+  .bar-row .name { font-size: 13.5px; font-weight: 600; }
+  .bar-row .name small { display: block; font-weight: 400; color: var(--muted); font-size: 11.5px; }
+  .track { background: #e7f0e6; border-radius: 6px; height: 16px; overflow: hidden; }
+  .fill { height: 100%; border-radius: 6px; background: #a9c9ad; }
+  .fill.mine { background: var(--brand); }
+  .bar-row .score { font-variant-numeric: tabular-nums; font-weight: 700; font-size: 14px; text-align: right; }
+
+  .radar-wrap { display: flex; justify-content: center; }
+  .radar-legend { display: flex; flex-wrap: wrap; gap: 8px 16px; justify-content: center; margin-top: 8px; font-size: 12.5px; }
+  .swatch { display: inline-block; width: 14px; height: 3px; border-radius: 2px; margin-right: 6px; vertical-align: middle; }
+
+  .profiles { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; align-items: start; }
+  .profile h3 { margin: 0 0 2px; font-size: 16px; }
+  .profile .role { font-size: 12.5px; color: var(--brand); font-weight: 600; margin-bottom: 10px; }
+  .profile ul { margin: 0; padding-left: 18px; }
+  .profile li { margin: 4px 0; font-size: 13.5px; }
+  .profile.mine { border: 1.5px solid var(--brand); background: #f3faf4; }
+
+  .gap-list { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .gap h3 { margin-top: 0; }
+  .gap ol { margin: 0; padding-left: 20px; }
+  .gap li { margin: 8px 0; font-size: 13.5px; }
+  .gap li b { display: block; }
+
+  .src { font-size: 13px; }
+  footer { margin-top: 48px; color: var(--muted); font-size: 12.5px; border-top: 1px solid var(--line); padding-top: 18px; }
+
+  @media (max-width: 860px) {
+    h1 { font-size: 26px; }
+    .grid-3, .profiles, .gap-list, .grid-2 { grid-template-columns: 1fr; }
+    .bar-row { grid-template-columns: 110px 1fr 40px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="eyebrow"><span class="dot"></span>AI 竞品横评 · 可视化报告</div>
+    <h1>错题日清<br/>赛道竞品横评</h1>
+    <p class="subtitle">面向 CPA、税务师、初级会计、中级会计、法考这类职业资格考试的错题复盘 Web 工具，后续希望把同一套方法扩展到考公、考研和初高中学习场景。先看这条赛道里 5 个主流产品把错题处理到哪一步，再用来自试卷宝和作业帮各 500 条公开评论的口碑数据，说明用户真正在抱怨什么。</p>
+    <div class="meta">
+      <span class="chip">赛道：职业资格与升学考试 · 错题复盘</span>
+      <span class="chip">样本：5 个赛道产品 + 2 个口碑参照</span>
+      <span class="chip">口碑数据抓取于 2026-11-28</span>
+      <span class="chip">发布：GitHub Pages</span>
+    </div>
+  </div>
+</header>
+
+<nav class="toc">
+  <div class="wrap">
+    <a href="#conclusion">结论</a>
+    <a href="#landscape">赛道格局</a>
+    <a href="#matrix">功能矩阵</a>
+    <a href="#score">能力评分</a>
+    <a href="#radarsec">诊断雷达</a>
+    <a href="#pricing">定价对比</a>
+    <a href="#profiles">产品画像</a>
+    <a href="#gap">机会与边界</a>
+    <a href="#voice">口碑数据</a>
+    <a href="#sources">数据来源</a>
+  </div>
+</nav>
+
+<div class="wrap">
+
+  <section id="conclusion">
+    <h2><span class="num">01</span>一句话结论</h2>
+    <div class="callout">
+      <strong>这 5 家把「课」和「题」都做得很重，但复盘一律停在单题：错题收进错题本、配一段解析、再推几道同类题。</strong>
+      <p>没有一家回答「你这个月反复错的是同一类原因」。对一周只能挤出几个小时的在职考生，这个缺口比再多一套题更值钱。错题日清要占的就是这一格：先覆盖 CPA、税务师、初级会计、中级会计、法考这类职业资格考试，把错归因、压成卡片、排进每天的复习计划，后续再把同一套方法扩展到考公、考研和初高中。</p>
+    </div>
+    <div class="grid-3">
+      <div class="card kpi">
+        <div class="k">题库与课程最全</div>
+        <div class="v">东奥会计在线</div>
+        <div class="s">覆盖注会、初级、中级、税务师，章节练习、历年考题、错题本、机考模拟都有（<a href="https://www.dongao.com/zjzcgl/cpcjwt/202601304636259.html">东奥官网</a>）</div>
+      </div>
+      <div class="card kpi">
+        <div class="k">单题诊断做得最细</div>
+        <div class="v">之了课堂</div>
+        <div class="s">错题按考点归类、推变式题，模考后给出正确率、易错考点和答题时长（<a href="https://baijiahao.baidu.com/s?id=1882798968124771875">百家号报道</a>）</div>
+      </div>
+      <div class="card kpi">
+        <div class="k">没人占住的位置</div>
+        <div class="v">跨题归因</div>
+        <div class="s">5 家都按「这一道题」处理错题，没有把一段时间里反复出现的错归成模式。这是错题日清的位置</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="landscape">
+    <h2><span class="num">02</span>赛道在解决什么问题</h2>
+    <p class="lead">考证备考从听课到上考场有五步。现有产品把前四步做成了付费套餐，第五步基本是空的，而在职考生最缺的恰恰是第五步。</p>
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr><th>环节</th><th>考生要完成的事</th><th>目前谁在做</th><th>做得怎么样</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>听懂</td><td>跟着课程把一章学完</td><td>东奥、中华会计网校、斯尔</td><td>名师课是这几家的基本盘，课时都很长</td></tr>
+          <tr><td>刷到</td><td>按章节、按年份把题做完</td><td>五家都有</td><td>章节练习、真题、模拟卷已是标配</td></tr>
+          <tr><td>适应考场</td><td>在机考界面里卡好时间</td><td>东奥、之了课堂、竹马</td><td>有 1:1 还原的模考，考后给成绩报告</td></tr>
+          <tr><td>收错题</td><td>把做错的题集中起来再做一遍</td><td>五家都有</td><td>错题本自动收录，部分能按考点归类</td></tr>
+          <tr><td><b>复盘原因</b></td><td>看出自己反复错在同一类原因上，下一周只改这一件</td><td>空白</td><td>5 家都停在单题解析，是错题日清要补上的那一步</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="matrix">
+    <h2><span class="num">03</span>功能对比矩阵</h2>
+    <p class="lead">8 个能力维度横向对比。高亮列是错题日清的产品定位，不是已上线能力——它标出的是这条赛道里还没被占住的格子。</p>
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr>
+            <th>能力维度</th>
+            <th>东奥会计在线</th>
+            <th>中华会计网校</th>
+            <th>斯尔教育</th>
+            <th>之了课堂</th>
+            <th>竹马法考</th>
+            <th>错题日清</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>覆盖的考试</td>
+            <td><span class="tag yes">财会全系</span></td>
+            <td><span class="tag yes">财会全系</span></td>
+            <td><span class="tag part">注会为主</span></td>
+            <td><span class="tag part">注会为主</span></td>
+            <td><span class="tag part">法考法硕</span></td>
+            <td class="mine"><span class="tag part">职业资格考试</span></td>
+          </tr>
+          <tr>
+            <td>系统课程</td>
+            <td><span class="tag yes">强</span></td>
+            <td><span class="tag yes">强</span></td>
+            <td><span class="tag yes">强</span></td>
+            <td><span class="tag yes">有</span></td>
+            <td><span class="tag part">公开课</span></td>
+            <td class="mine"><span class="tag na">不做</span></td>
+          </tr>
+          <tr>
+            <td>章节练习与真题</td>
+            <td><span class="tag yes">强</span></td>
+            <td><span class="tag yes">有</span></td>
+            <td><span class="tag yes">有</span></td>
+            <td><span class="tag yes">强</span></td>
+            <td><span class="tag yes">强</span></td>
+            <td class="mine"><span class="tag na">不自建</span></td>
+          </tr>
+          <tr>
+            <td>机考全真模拟</td>
+            <td><span class="tag yes">有</span></td>
+            <td><span class="tag part">有</span></td>
+            <td><span class="tag part">有</span></td>
+            <td><span class="tag yes">强</span></td>
+            <td><span class="tag yes">万人模考</span></td>
+            <td class="mine"><span class="tag na">不做</span></td>
+          </tr>
+          <tr>
+            <td>错题本</td>
+            <td><span class="tag yes">自动收录</span></td>
+            <td><span class="tag yes">有</span></td>
+            <td><span class="tag yes">有</span></td>
+            <td><span class="tag yes">按考点归类</span></td>
+            <td><span class="tag yes">按知识点归类</span></td>
+            <td class="mine"><span class="tag part">读取</span></td>
+          </tr>
+          <tr>
+            <td>单题解析</td>
+            <td><span class="tag yes">强</span></td>
+            <td><span class="tag yes">有</span></td>
+            <td><span class="tag yes">有</span></td>
+            <td><span class="tag yes">文字+视频</span></td>
+            <td><span class="tag yes">文字+视频</span></td>
+            <td class="mine"><span class="tag part">按需</span></td>
+          </tr>
+          <tr>
+            <td>模考后的学情报告</td>
+            <td><span class="tag part">答题报告</span></td>
+            <td><span class="tag part">有</span></td>
+            <td><span class="tag part">有</span></td>
+            <td><span class="tag yes">分项报告</span></td>
+            <td><span class="tag yes">有排名</span></td>
+            <td class="mine"><span class="tag yes">核心</span></td>
+          </tr>
+          <tr>
+            <td>跨题错误模式归因</td>
+            <td><span class="tag no">无</span></td>
+            <td><span class="tag no">无</span></td>
+            <td><span class="tag no">无</span></td>
+            <td><span class="tag no">无</span></td>
+            <td><span class="tag no">无</span></td>
+            <td class="mine"><span class="tag yes">核心</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="legend">
+      <span><span class="tag yes">强 / 有</span> 是该产品的主场</span>
+      <span><span class="tag part">部分</span> 有，但只覆盖一部分考试或场景</span>
+      <span><span class="tag no">无</span> 公开材料里没有见到</span>
+      <span><span class="tag na">不做</span> 不在本产品范围内</span>
+    </div>
+    <div class="callout">
+      <strong>读这张表的方式：</strong>
+      <p>前六行是「课、题、考场」层，东奥、之了课堂、竹马已经做得足够好，不值得再做一个题库。最后一行「跨题错误模式归因」五家全空。学情报告一行看着都有，但内容是「这场模考对了多少、哪个考点错了」，不是「你连续几周都错在同一类原因上」。</p>
+    </div>
+  </section>
+
+  <section id="score">
+    <h2><span class="num">04</span>综合能力评分</h2>
+    <p class="lead">按「对一个时间碎片化的在职考生，能帮到多少」打分，满分 10。分数来自公开能力的定性判断，不是第三方榜单的原值，口径见右侧说明。错题日清单独按「方向分」标注，不与已上线的产品放在同一把尺子上。</p>
+    <div class="grid-2">
+      <div class="card">
+        <div class="bars" id="scoreBars"></div>
+      </div>
+      <div class="card">
+        <h3 style="margin-top:0">评分口径</h3>
+        <ul style="margin:0;padding-left:18px;font-size:13.5px">
+          <li><b>内容覆盖</b>：覆盖哪些考试，课程和题库齐不齐。</li>
+          <li><b>刷题手感</b>：章节练习、真题、机考模拟是否顺手。</li>
+          <li><b>单题反馈</b>：做错一道题后，能不能看懂错在哪。</li>
+          <li><b>复盘闭环</b>：能不能把一段时间内的错归成模式，并变成下一周的安排。</li>
+          <li>四项等权相加后折算到 10 分，保留一位小数。</li>
+          <li><b>错题日清按另一套口径。</b>它还没有上线，不能和已交付的产品比「能帮到多少」。这里只按定位里已经说清的部分给方向分：复盘闭环有设计，内容覆盖和刷题手感明确不做，所以总分低于把课和题都做全的平台。这个分数会随版本变化，不代表已交付的能力。</li>
+        </ul>
+        <p style="font-size:12.5px;color:var(--muted);margin-bottom:0">中华会计网校与斯尔的部分能力未取到公开细节，分数偏保守。</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="radarsec">
+    <h2><span class="num">05</span>诊断能力雷达</h2>
+    <p class="lead">把「诊断」拆成五个能看见的动作。之了课堂和竹马在「单题解析、模考报告」上走得最远，五家在「跨题归成模式」上都贴近圆心。错题日清这条线按定位绘制，「跨题归成模式」给 3 分而不是满分，因为归因规则还没有在真实用户上验证过。</p>
+    <div class="card">
+      <div class="radar-wrap">
+        <svg id="radar" viewBox="0 0 640 460" width="100%" style="max-width:680px" role="img" aria-label="五家产品在五个诊断动作上的能力雷达图"></svg>
+      </div>
+      <div class="radar-legend" id="radarLegend"></div>
+    </div>
+  </section>
+
+  <section id="pricing">
+    <h2><span class="num">06</span>定价对比</h2>
+    <p class="lead">考证培训的钱主要花在课程上，一套 CPA 课程是千元到数千元的量级。题库往往作为课程的附赠，或者单独免费开放。这里看的是「复盘」有没有被单独定价。</p>
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr><th>产品</th><th>主要卖什么</th><th>价格量级</th><th>错题和复盘怎么给</th><th>来源</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>东奥会计在线</td>
+            <td>课程 + 图书 + 题库</td>
+            <td>课程按班型，千元级起</td>
+            <td>题库含错题练习，官网有免费题库活动</td>
+            <td><a href="https://m.dongao.com/cjks/cpcjwt/202504104546946.html">东奥官网</a></td>
+          </tr>
+          <tr>
+            <td>中华会计网校</td>
+            <td>课程为主</td>
+            <td>课程按班型，千元级起</td>
+            <td>题库与答疑随课程提供</td>
+            <td>价格为行业通行量级，具体班型未逐一核实</td>
+          </tr>
+          <tr>
+            <td>斯尔教育</td>
+            <td>注会名师课</td>
+            <td>课程按班型，千元级起</td>
+            <td>刷题随课程体系走</td>
+            <td>同上，按公开报道的定位</td>
+          </tr>
+          <tr>
+            <td>之了课堂</td>
+            <td>注会题库与课程</td>
+            <td>题库与课程分开售卖</td>
+            <td>智能错题本、AI 答疑、模考学情报告</td>
+            <td><a href="https://baijiahao.baidu.com/s?id=1882798968124771875">百家号</a></td>
+          </tr>
+          <tr>
+            <td>竹马法考</td>
+            <td>刷题工具</td>
+            <td>主客观题真题免费</td>
+            <td>错题按知识点归类，主观题 AI 批改，模考出报告</td>
+            <td><a href="https://www.163.com/dy/article/LCG7DG6I0530SB47.html">网易</a></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="callout">
+      <strong>定价上的启示：</strong>
+      <p>考生已经为「听完课」付了几千元，题库反而越来越免费，竹马的真题和东奥的题库活动都是例子。免费把「再多做一道题」的付费意愿打掉了，但没有人把「告诉你这几周到底在重复错什么」单独做成一个产品。这是一个价格远低于一套课程、又比免费题库多一层判断的位置。</p>
+    </div>
+  </section>
+
+  <section id="profiles">
+    <h2><span class="num">07</span>五个产品画像</h2>
+    <p class="lead">每家只写三件事：它靠什么赢、它停在哪里、它和本产品的关系。</p>
+    <div class="profiles">
+      <div class="card profile">
+        <h3>东奥会计在线</h3>
+        <div class="role">财会考证的全科平台</div>
+        <ul>
+          <li>覆盖注会、初级、中级、税务师，课程、图书、题库成套。</li>
+          <li>题库有章节练习、历年考题、错题本和机考模拟，答题后给正确率和待巩固知识点。</li>
+          <li>关系：内容最全的参照，错题日清不讲课、不建题库。</li>
+        </ul>
+      </div>
+      <div class="card profile">
+        <h3>中华会计网校</h3>
+        <div class="role">老牌课程机构</div>
+        <ul>
+          <li>正保旗下，以师资和课程体系取胜，覆盖财会全系列考试。</li>
+          <li>题库和答疑是课程的配套，不是独立的诊断产品。</li>
+          <li>关系：同赛道的课程方，错题日清与它互补而不是替代。</li>
+        </ul>
+      </div>
+      <div class="card profile">
+        <h3>斯尔教育</h3>
+        <div class="role">注会名师课</div>
+        <ul>
+          <li>靠少数名师的注会课程出圈，风格集中，适合认老师的考生。</li>
+          <li>刷题跟着课程走，公开材料里没有独立的错题诊断能力。</li>
+          <li>关系：课程形态的参照，诊断不是它的方向。</li>
+        </ul>
+      </div>
+      <div class="card profile">
+        <h3>之了课堂</h3>
+        <div class="role">题库与单题诊断</div>
+        <ul>
+          <li>注会题库过万题，每题配文字加视频讲解，机考模拟还原正式考试。</li>
+          <li>错题按考点归类并推变式题，模考报告含正确率、易错考点和答题时长。</li>
+          <li>关系：单题诊断最接近的对手，但它的报告是「这一场」，不是「这一阵子」。</li>
+        </ul>
+      </div>
+      <div class="card profile">
+        <h3>竹马法考</h3>
+        <div class="role">法考刷题工具</div>
+        <ul>
+          <li>众合教育出品，主客观题真题免费，错题按知识点归类并支持重做。</li>
+          <li>主观题有 AI 批改，标出采分点；万人模考考后给分析报告和排名。</li>
+          <li>关系：法考赛道的刷题基准，复盘同样停在知识点和单场考试。</li>
+        </ul>
+      </div>
+      <div class="card profile mine">
+        <h3>错题日清</h3>
+        <div class="role">本产品 · 占住空白的那一格</div>
+        <ul>
+          <li>面向 CPA、税务师、初级会计、中级会计、法考这类职业资格考试，后续计划把同一套方法扩展到考公、考研和初高中学习场景。输入是考生已经做错的题，不自己出题、不自己讲课。</li>
+          <li>输出是五类错因归因并附判断依据、压到 150 字以内的薄卡片（原文摘录、出处、变式题），以及按时间档调整的每日复习计划和周度错因报告。</li>
+          <li>边界：不录课程、不建题库、不做机考模拟；判断出错时允许用户纠正，摘录找不到出处就标明资料未覆盖。</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="gap">
+    <h2><span class="num">08</span>机会与边界</h2>
+    <div class="gap-list">
+      <div class="card gap">
+        <h3>值得做的三件事</h3>
+        <ol>
+          <li><b>跨题归因，而不是再解析一遍</b>把「这题用错准则」「那题漏了纳税调整」「另一题时间不够没写完」归成少数几个反复出现的原因。五家的错题本都只到考点，不到原因。</li>
+          <li><b>把报告收成一件事</b>之了课堂和竹马的模考报告罗列十几个薄弱考点。在职考生一周只有几个小时，需要的是「下一周只改这一个点」。</li>
+          <li><b>先覆盖职业资格考试，考公、考研和初高中后置</b>同一个人可能同时备考中级会计和税务师，错题散落在多个平台。错题日清先把 CPA、税务师、初级会计、中级会计、法考这一组的归因做准。考公和考研同属「有标准答案、题量大、错题反复出现」的考试，方法上可以复用，但申论、论述这类主观题的错因不能只靠对错来归，归因规则要单独设计，当前不承诺已经覆盖；初高中同样后置。</li>
+        </ol>
+      </div>
+      <div class="card gap">
+        <h3>明确不做什么</h3>
+        <ol>
+          <li><b>不录课程</b>东奥、中华会计网校、斯尔的师资和课时是多年积累，讲课不是这个产品的事。</li>
+          <li><b>不建题库</b>真题和章节练习已经足够多，竹马甚至免费开放，重做题库没有差异化。</li>
+          <li><b>不做机考模拟</b>还原考场界面是个工程问题，东奥、之了课堂、竹马都已解决，不构成壁垒。</li>
+        </ol>
+      </div>
+    </div>
+    <div class="callout">
+      <strong>一句话定位：</strong>
+      <p>东奥负责把课讲完，之了课堂负责把题刷完，竹马负责让你适应法考的考场。错题日清负责在这之后，面向 CPA、税务师、初级会计、中级会计、法考这类职业资格考试，回答「你这几周到底在重复犯什么错，下一周只改这一件事」，并计划把同一套方法扩展到考公、考研和初高中。</p>
+    </div>
+  </section>
+
+  <section id="voice">
+    <h2><span class="num">09</span>用户口碑：这类产品用户在抱怨什么</h2>
+    <p class="lead">上面 5 家是课程和题库平台，公开评论少且分散。为了看清「错题类产品」的口碑结构，另取两个有大量可核验评论的参照：试卷宝是拍试卷、建错题本、导出打印的工具型产品，作业帮是拍题搜题加 AI 讲解的产品。错题日清介于两者之间，工具是主体，AI 只出现在判断错因这一步。</p>
+    <div class="callout">
+      <strong>样本口径：</strong>
+      <p>Apple App Store 中国区公开评论接口，2026-11-28 抓取，各取最近 500 条。试卷宝覆盖 2024-12-30 至 2026-11-25，作业帮只覆盖 2026-10-26 至 2026-11-26，两个窗口不同，频次不能直接比大小。痛点统计只看 ≤3★ 评论，一条评论可同时归入多个主题，所以各主题之和大于评论数。</p>
+    </div>
+    <div class="grid-2">
+      <div class="card">
+        <h3 style="margin-top:0">试卷宝 · ≤3★ 评论 129 条</h3>
+        <div class="bars">
+          <div class="bar-row"><div class="name">付费墙与扣费<small>导出、保存期限、升会员</small></div><div class="track"><div class="fill" style="width:100%"></div></div><div class="score">67</div></div>
+          <div class="bar-row"><div class="name">拍摄识别与排版<small>框选不全、乱码、跨页</small></div><div class="track"><div class="fill" style="width:44.8%"></div></div><div class="score">30</div></div>
+          <div class="bar-row"><div class="name">导出与打印<small>错序、漏题、重叠</small></div><div class="track"><div class="fill" style="width:41.8%"></div></div><div class="score">28</div></div>
+          <div class="bar-row"><div class="name">相似题与知识点<small>类型不对、无法手动改</small></div><div class="track"><div class="fill" style="width:14.9%"></div></div><div class="score">10</div></div>
+          <div class="bar-row"><div class="name">错题管理与检索<small>缺搜索、反复归类</small></div><div class="track"><div class="fill" style="width:14.9%"></div></div><div class="score">10</div></div>
+          <div class="bar-row"><div class="name">更新后退化<small>不如老版本</small></div><div class="track"><div class="fill" style="width:13.4%"></div></div><div class="score">9</div></div>
+        </div>
+        <p style="font-size:12.5px;color:var(--muted);margin:12px 0 0">另有 14 条未归入主题。样本平均 3.99 星。广告仅 1 条，基本未出现；答案出错仅 4 条。</p>
+      </div>
+      <div class="card">
+        <h3 style="margin-top:0">作业帮 · ≤3★ 评论 166 条</h3>
+        <div class="bars">
+          <div class="bar-row"><div class="name">解析被 VIP 锁定<small>文字解析、AI 追问要会员</small></div><div class="track"><div class="fill" style="width:100%"></div></div><div class="score">57</div></div>
+          <div class="bar-row"><div class="name">答案与批改出错<small>理科题错、AI 乱编</small></div><div class="track"><div class="fill" style="width:64.9%"></div></div><div class="score">37</div></div>
+          <div class="bar-row"><div class="name">与通用 AI 对比<small>不如豆包、DeepSeek</small></div><div class="track"><div class="fill" style="width:63.2%"></div></div><div class="score">36</div></div>
+          <div class="bar-row"><div class="name">拍搜识别不准<small>搜出别的题</small></div><div class="track"><div class="fill" style="width:59.6%"></div></div><div class="score">34</div></div>
+          <div class="bar-row"><div class="name">只给答案无过程<small>选择题只给选项</small></div><div class="track"><div class="fill" style="width:35.1%"></div></div><div class="score">20</div></div>
+          <div class="bar-row"><div class="name">广告与骚扰电话<small>开屏推销、反复来电</small></div><div class="track"><div class="fill" style="width:22.8%"></div></div><div class="score">13</div></div>
+        </div>
+        <p style="font-size:12.5px;color:var(--muted);margin:12px 0 0">另有 37 条未归入主题。样本平均 3.77 星。收费、记错、广告三类预设槽点都真实出现。</p>
+      </div>
+    </div>
+    <div class="card" style="margin-top:14px">
+      <h3 style="margin-top:0">三条落到错题日清的判断</h3>
+      <ul style="margin:0;padding-left:18px;font-size:13.5px">
+        <li><b>判断要能被核对、被纠正。</b>作业帮 ≤3★ 评论里 22.3% 提到答案或批改出错，用户只能拿通用 AI 去对照。错题日清每个归因都附判断依据和原文摘录，并提供「这个判断不对」的入口；找不到出处时显示资料未覆盖，不凑一个答案。</li>
+        <li><b>用户已经录入的数据不能被锁住。</b>收费争议是两款产品的第一大主题，试卷宝 51.9%、作业帮 34.3%，而且付费墙都出现在用户已经投入之后。错题日清若以后收费，只对增量能力收费，归因、卡片、计划、周报这条闭环保持免费，并提供不限次数的完整导出。</li>
+        <li><b>精简不能变成只给结论。</b>作业帮有 20 条评论批评「只给答案、无过程」。错题日清的薄卡片只放精简摘录，所以每张卡片都要能展开回原文位置，变式题的答案默认折叠但始终可看。</li>
+      </ul>
+      <p style="font-size:12.5px;color:var(--muted);margin:10px 0 0">局限：这两款产品的主要用户是中小学生和家长。错题日清当前面向职业资格考试备考，考公、考研和初高中是后续要扩展的场景，所以这里只取机制层面的启发，不推断不同备考人群的偏好相同。评论为用户个人观点，未经核实。</p>
+    </div>
+  </section>
+
+  <section id="sources">
+    <h2><span class="num">10</span>数据来源与局限</h2>
+    <div class="card src">
+      <ul>
+        <li><a href="https://www.dongao.com/zjzcgl/cpcjwt/202601304636259.html">东奥会计在线官网 · 中级会计题库介绍</a>：章节练习、按名师同步的专项练习、历年考题、还原机考的模拟考试，考后生成答题报告、分析错题与薄弱项。2026-01-30 发布。</li>
+        <li><a href="https://m.dongao.com/cjks/cpcjwt/202504104546946.html">东奥会计在线官网 · 初级会计题库小程序</a>：万人模考、章节练习、错题练习自动记录错题并附解析和知识点，答题后给出答题量、答对数量、正确率和待巩固知识点。</li>
+        <li><a href="https://baijiahao.baidu.com/s?id=1882798968124771875">百家号 · 注会财务成本管理刷题 App 选型</a>：以之了课堂题库为例，题量超 10000 道，错题按考点归类并推送变式题，模考后报告含正确率、易错考点、答题时长。该文倾向之了课堂，只采纳其描述的功能结构。</li>
+        <li><a href="https://www.163.com/dy/article/LCG7DG6I0530SB47.html">网易 · 在校生法考刷题 App 选型</a>：竹马由众合教育研发，主客观题真题免费，收录 2011–2025 年法考真题回忆版 5300 余道，错题按知识点归类支持重做，主观题 AI 批改标出采分点，万人模考考后给分析报告和排名。文中称累计用户超 700 万，为媒体转述，未与官方核对。</li>
+        <li>中华会计网校、斯尔教育：本次检索没有取到与题库功能直接对应的官方页面，功能矩阵中只按其作为课程机构的公开定位填写，细节标为「有」而非「强」。</li>
+        <li><a href="https://itunes.apple.com/cn/rss/customerreviews/page=1/id=1497704413/sortby=mostrecent/json">试卷宝 · App Store 中国区评论接口</a>（<a href="https://apps.apple.com/cn/app/id1497704413">App Store 页面</a>）：2026-11-28 抓取最近 500 条，接口上限，时间窗口 2024-12-30 至 2026-11-25。商店总评分 4.89 分、160,309 个评分，与本样本口径不同。</li>
+        <li><a href="https://itunes.apple.com/cn/rss/customerreviews/page=1/id=803781859/sortby=mostrecent/json">作业帮 · App Store 中国区评论接口</a>（<a href="https://apps.apple.com/cn/app/id803781859">App Store 页面</a>）：同日抓取最近 500 条，时间窗口 2026-10-26 至 2026-11-26。商店总评分 4.52 分、2,926,368 个评分。</li>
+      </ul>
+      <p style="color:var(--muted);margin-bottom:0">局限：东奥的两篇来自其官网，可信度最高；之了课堂和竹马的描述来自媒体报道，报道本身带有推荐倾向，功能细节可能随版本变化。价格除「竹马真题免费」「东奥有免费题库活动」外只给到量级，因为课程按班型定价、差别很大。功能矩阵里的「无」表示这些公开材料中没有见到该能力，不排除产品内测或未公开的功能。综合评分是按本报告口径做的定性判断，不是第三方榜单的原值。口碑部分只有 App Store 一个渠道，Google Play、Chrome 应用店、Trustpilot、G2、知乎、小红书本次均未能稳定抓取，这些渠道的评论未纳入；评论接口只返回最近的评论，之后再抓取的结果会不同。</p>
+    </div>
+  </section>
+
+  <footer>
+    错题日清 · 赛道竞品横评 · 口碑数据抓取于 2026-11-28 · 本页为单文件 HTML，可直接用浏览器打开。
+  </footer>
+
+</div>
+
+<script>
+  const scores = [
+    { name: "东奥会计在线", sub: "财会全科平台", score: 7.4, mine: false },
+    { name: "中华会计网校", sub: "老牌课程机构", score: 6.4, mine: false },
+    { name: "斯尔教育", sub: "注会名师课", score: 6.0, mine: false },
+    { name: "之了课堂", sub: "题库与单题诊断", score: 7.2, mine: false },
+    { name: "竹马法考", sub: "法考刷题", score: 7.0, mine: false },
+    { name: "错题日清", sub: "方向分 · 未上线", score: 6.0, mine: true }
+  ];
+  const bars = document.getElementById("scoreBars");
+  scores.forEach(s => {
+    const row = document.createElement("div");
+    row.className = "bar-row";
+    row.innerHTML =
+      '<div class="name">' + s.name + '<small>' + s.sub + '</small></div>' +
+      '<div class="track"><div class="fill' + (s.mine ? ' mine' : '') + '" style="width:' + (s.score * 10) + '%"></div></div>' +
+      '<div class="score">' + s.score.toFixed(1) + '</div>';
+    bars.appendChild(row);
+  });
+
+  const axes = ["章节刷题", "单题解析", "错题归类", "模考报告", "跨题归成模式"];
+  const series = [
+    { name: "东奥会计在线", color: "#b9b3a8", values: [5, 4, 3, 3, 1] },
+    { name: "斯尔教育",     color: "#8aa874", values: [3, 3, 2, 2, 1] },
+    { name: "之了课堂",     color: "#7f93ad", values: [5, 5, 4, 4, 1] },
+    { name: "竹马法考",     color: "#5b8a9a", values: [5, 4, 4, 4, 1] },
+    { name: "错题日清", color: "#3c8c5a", values: [1, 2, 3, 3, 3] }
+  ];
+  const NS = "http://www.w3.org/2000/svg";
+  const svg = document.getElementById("radar");
+  const cx = 320, cy = 232, R = 150, N = axes.length;
+  function pt(i, ratio) {
+    const a = -Math.PI / 2 + i * 2 * Math.PI / N;
+    return [cx + Math.cos(a) * R * ratio, cy + Math.sin(a) * R * ratio];
+  }
+  function el(tag, attrs) {
+    const e = document.createElementNS(NS, tag);
+    for (const k in attrs) e.setAttribute(k, attrs[k]);
+    return e;
+  }
+  for (let ring = 1; ring <= 5; ring++) {
+    const d = axes.map((_, i) => {
+      const [x, y] = pt(i, ring / 5);
+      return (i === 0 ? "M" : "L") + x.toFixed(1) + " " + y.toFixed(1);
+    }).join(" ") + " Z";
+    svg.appendChild(el("path", { d: d, fill: "none", stroke: "#dce6da", "stroke-width": "1" }));
+  }
+  axes.forEach((_, i) => {
+    const [x, y] = pt(i, 1);
+    svg.appendChild(el("line", { x1: cx, y1: cy, x2: x, y2: y, stroke: "#dce6da", "stroke-width": "1" }));
+  });
+  series.forEach(s => {
+    const d = s.values.map((v, i) => {
+      const [x, y] = pt(i, Math.max(v, 0) / 5);
+      return (i === 0 ? "M" : "L") + x.toFixed(1) + " " + y.toFixed(1);
+    }).join(" ") + " Z";
+    const mine = s.name === "错题日清";
+    svg.appendChild(el("path", { d: d, fill: s.color, "fill-opacity": mine ? "0.16" : "0.05", stroke: s.color, "stroke-width": mine ? "2.5" : "1.5" }));
+  });
+  axes.forEach((label, i) => {
+    const [x, y] = pt(i, 1.24);
+    const t = el("text", { x: x, y: y, "text-anchor": "middle", "dominant-baseline": "middle", "font-size": "13", fill: "#1d2433", "font-family": "inherit" });
+    t.textContent = label;
+    svg.appendChild(t);
+  });
+  const legend = document.getElementById("radarLegend");
+  series.forEach(s => {
+    const span = document.createElement("span");
+    span.innerHTML = '<i class="swatch" style="background:' + s.color + '"></i>' + s.name;
+    legend.appendChild(span);
+  });
+  const note = document.createElement("span");
+  note.style.color = "#5c6578";
+  note.textContent = "刻度 0–5，5 为该动作做得完整。错题日清为按定位绘制的方向值，其中「跨题归成模式」给 3 分，因尚未在真实用户上验证，不代表已实现";
+  legend.appendChild(note);
+</script>
+
+</body>
+</html>
