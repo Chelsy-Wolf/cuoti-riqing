@@ -3,33 +3,67 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>错题日清 · 报告</title>
-<meta name="description" content="错题日清的两份公开报告：赛道竞品横评，以及基于试卷宝和作业帮公开评论的用户口碑洞察。">
+<title>错题日清</title>
+<meta name="description" content="错题日清：面向职业资格考试的错题复盘 Web 工具。把做错的题归因、压成薄卡片，再排进每天的复习计划。">
 <style>
-  body{margin:0;background:#f3f7f2;color:#1d2433;font-family:"PingFang SC","Microsoft YaHei",sans-serif}
-  .wrap{max-width:760px;margin:0 auto;padding:72px 24px}
-  .eyebrow{font-size:12px;letter-spacing:.14em;color:#3c8c5a;font-weight:600}
-  h1{font-size:32px;margin:12px 0 8px}
-  p.lead{color:#5c6578;margin:0 0 28px}
-  a.card{display:block;background:#fff;border:1px solid #dce6da;border-radius:14px;padding:20px 22px;margin:14px 0;text-decoration:none;color:inherit}
+  body{margin:0;background:#f3f7f2;color:#1d2433;font-family:"PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",sans-serif;line-height:1.7}
+  .wrap{max-width:760px;margin:0 auto;padding:64px 24px 80px}
+  h1{font-size:40px;margin:0 0 10px;color:#24563a;letter-spacing:-.01em}
+  .sub{font-size:20px;margin:0 0 18px;color:#1d2433}
+  p{margin:0 0 14px}
+  .muted{color:#5c6578}
+  .stats{display:flex;gap:14px;margin:26px 0 8px;flex-wrap:wrap}
+  .stat{flex:1;min-width:180px;background:#e7f4ea;border-radius:14px;padding:18px 8px;text-align:center}
+  .stat b{display:block;font-size:28px;color:#24563a}
+  .stat span{font-size:13px;color:#5c6578}
+  .note{font-size:13px;color:#5c6578;margin:10px 0 30px}
+  .label{font-size:14px;color:#3c8c5a;font-weight:600;margin:26px 0 10px}
+  a.card{display:block;background:#fff;border:1px solid #dce6da;border-radius:14px;padding:16px 20px;margin:12px 0;text-decoration:none;color:inherit}
   a.card:hover{border-color:#3c8c5a}
-  a.card b{font-size:18px}
+  a.card b{color:#24563a;font-size:16px}
   a.card span{display:block;color:#5c6578;font-size:14px;margin-top:4px}
+  .card.plain{background:transparent;border:1px dashed #b7d2c2}
+  .card.plain b{display:block;color:#7e8794;font-size:16px}
+  .card.plain span{display:block;color:#5c6578;font-size:14px;margin-top:4px}
+  ul{margin:8px 0 0;padding-left:22px}
+  li{margin:6px 0;color:#3a4254}
 </style>
 </head>
 <body>
 <div class="wrap">
-  <div class="eyebrow">CUOTI RIQING</div>
-  <h1>错题日清 · 报告</h1>
-  <p class="lead">面向 CPA、税务师、初级会计、中级会计、法考等职业资格考试的错题复盘 Web 工具。这里是两份可以独立访问的报告。</p>
+  <h1>错题日清</h1>
+  <p class="sub">一个错题复盘的 Web 工具。</p>
+  <p>它把做错的题归成五类错因，压成一张薄卡片，再排进每天的复习计划，按「归因 → 卡片 → 今日计划 → 周报」闭环工作：每周用错因占比决定下周只补哪两个点。</p>
+  <p>它解决的问题不是「题不够多」，而是「错了却不知道错在哪，第二天不知道先改哪几道」。面向 CPA、税务师、初级会计、中级会计、法考这类职业资格考试，规则由规则决定，模型只负责判断复述对不对。</p>
+
+  <div class="stats">
+    <div class="stat"><b>35% → 80%</b><span>500 道错题，3 天复盘后的重做正确率</span></div>
+    <div class="stat"><b>60 分钟 → 10 分钟</b><span>每天整理错题的时间</span></div>
+    <div class="stat"><b>9258 题</b><span>税务师 + CPA 题库规模</span></div>
+  </div>
+  <p class="note">数据来自作者本人一个备考周期的自测，单用户。80% 是重做正确率，含记忆成分，不等于能力提升了 45 个点。</p>
+
+  <div class="label">材料</div>
   <a class="card" href="landscape/">
-    <b>赛道竞品横评</b>
-    <span>5 个主流产品的功能矩阵、能力评分与诊断雷达，以及错题日清的定位和边界。</span>
+    <b>赛道竞品横评 →</b>
+    <span>东奥、中华会计网校、斯尔、之了课堂、竹马法考，按「听懂、刷到、适应考场、收错题、复盘原因」五步对比。前四步都有人做，第五步是空的；错题日清按方向分给 6.0，低于完整平台。</span>
   </a>
   <a class="card" href="voc/">
-    <b>用户口碑洞察</b>
-    <span>试卷宝与作业帮各 500 条 App Store 公开评论的痛点归因，以及落到错题日清的三条判断。</span>
+    <b>用户口碑洞察 →</b>
+    <span>试卷宝与作业帮各 500 条 App Store 公开评论，归因痛点。两家的差评第一主题都是付费墙；作业帮 22.3% 的差评是答案出错且无从核验。</span>
   </a>
+  <div class="card plain">
+    <b>完整产品作品集</b>
+    <span>含问题定义、关键取舍、迭代路径与效果口径。涉及个人备考数据，不公开发布，投递时随简历附上。</span>
+  </div>
+
+  <div class="label">边界</div>
+  <ul>
+    <li>只有 1 个真实用户，就是作者本人。所有「好用」都是自己觉得好用，第二个人的习惯可能完全不同。</li>
+    <li>不自建题库，也不做系统课程。它只做刷题之后的那一步。</li>
+    <li>当前只覆盖有标准答案的客观题。考公、考研和初高中是同一套方法的下一步，主观题归因还没设计，不承诺已覆盖。</li>
+    <li>数据只存在本地，部分写入换设备靠同步，多端场景还不成立。</li>
+  </ul>
 </div>
 </body>
 </html>
